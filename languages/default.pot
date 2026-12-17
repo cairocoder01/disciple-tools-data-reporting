@@ -1,31 +1,159 @@
-# Copyright (C) 2020
-# This file is distributed under the same license as the Disciple Tools - Data Reporting Plugin plugin.
+# Copyright (C) 2026 
+# This file is distributed under the same license as the Disciple Tools - Data Reporting plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Disciple Tools - Data Reporting 0.1.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-data-export\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-08-10T13:02:25+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.4.0\n"
-"X-Domain: disciple-tools-data-export\n"
+"POT-Creation-Date: 2026-12-17T13:07:56+00:00\n"
+"Project-Id-Version: Disciple Tools - Data Reporting 1.8.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-data-reporting\n"
+"X-Domain: disciple-tools-data-reporting\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
+#: disciple-tools-data-reporting.php:3
 msgid "Disciple Tools - Data Reporting"
 msgstr ""
 
 #. Plugin URI of the plugin
+#: disciple-tools-data-reporting.php:4
 msgid "https://github.com/cairocoder01/disciple-tools-data-reporting"
 msgstr ""
 
 #. Description of the plugin
+#: disciple-tools-data-reporting.php:5
 msgid "Disciple Tools - Data Reporting is intended to assist in exporting data to an external data reporting source, such as Google BigQuery."
 msgstr ""
 
 #. Author URI of the plugin
+#: disciple-tools-data-reporting.php:10
 msgid "https://github.com/cairocoder01"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:236
+#: admin/admin-menu-and-tabs.php:275
+msgid "Data Reporting"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:277
+#: admin/admin-menu-and-tabs.php:278
+#: admin/admin-menu-and-tabs.php:279
+#: admin/admin-menu-and-tabs.php:280
+#: admin/admin-menu-and-tabs.php:281
+#: admin/admin-menu-and-tabs.php:285
+#: admin/admin-menu-and-tabs.php:290
+#: admin/admin-menu-and-tabs.php:293
+msgid "nav-tab-active"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:277
+msgid "Getting Started"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:278
+msgid "Manual Export"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:279
+msgid "Snapshots"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:280
+msgid "BigQuery Setup"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:281
+msgid "Settings"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:290
+msgid "Preview"
+msgstr ""
+
+#: admin/admin-menu-and-tabs.php:293
+msgid "Export Log"
+msgstr ""
+
+#: admin/admin-tab-api.php:43
+msgid "This link has expired. Start the export again from the Manual Export tab."
+msgstr ""
+
+#: admin/admin-tab-settings.php:25
+#: admin/admin-tab-settings.php:62
+#: admin/admin-tab-settings.php:114
+msgid "Permission denied"
+msgstr ""
+
+#: disciple-tools-data-reporting.php:255
+msgid "'Disciple Tools - Data Reporting' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version."
+msgstr ""
+
+#: disciple-tools-data-reporting.php:257
+#, php-format
+msgid "Current Disciple Tools version: %1$s, required version: %2$s"
+msgstr ""
+
+#: exports/csv.php:28
+#: exports/json.php:28
+msgid "You do not have permission to export this data."
+msgstr ""
+
+#. translators: %s: field label, e.g. Picture
+#. translators: %s: communication channel label, e.g. Phone
+#. translators: %s: location field label, e.g. Locations
+#: tools/data-tools.php:709
+#: tools/data-tools.php:804
+#: tools/data-tools.php:846
+#, php-format
+msgid "%s updated"
+msgstr ""
+
+#. translators: %s: communication channel label, e.g. Phone
+#: tools/data-tools.php:793
+#, php-format
+msgid "%s details updated"
+msgstr ""
+
+#. translators: %s: communication channel label, e.g. Phone
+#: tools/data-tools.php:797
+#, php-format
+msgid "%s removed"
+msgstr ""
+
+#. translators: %s: communication channel label, e.g. Phone
+#: tools/data-tools.php:801
+#, php-format
+msgid "%s added"
+msgstr ""
+
+#. translators: 1: country code and state/province, e.g. US-New Jersey, 2: location field label, e.g. Locations
+#: tools/data-tools.php:850
+#, php-format
+msgid "%1$s removed from %2$s"
+msgstr ""
+
+#. translators: 1: country code and state/province, e.g. US-New Jersey, 2: location field label, e.g. Locations
+#: tools/data-tools.php:853
+#, php-format
+msgid "%1$s added to %2$s"
+msgstr ""
+
+#. translators: 1: connection field label, e.g. Coached by, 2: connected record ID
+#: tools/data-tools.php:861
+#, php-format
+msgid "%1$s: added #%2$s"
+msgstr ""
+
+#. translators: 1: connection field label, e.g. Coached by, 2: connected record ID
+#: tools/data-tools.php:864
+#, php-format
+msgid "%1$s: removed #%2$s"
+msgstr ""
+
+#: tools/data-tools.php:1320
+msgid "Error: the endpoint URL must start with https:// and point to a public host."
 msgstr ""
