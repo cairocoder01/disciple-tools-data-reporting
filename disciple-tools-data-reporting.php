@@ -6,7 +6,7 @@
  * of the Disciple Tools system.
  * Text Domain: disciple-tools-data-reporting
  * Domain Path: /languages
- * Version:  1.8.1
+ * Version:  1.8.2
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting
  * Requires at least: 4.7.0
