@@ -1,0 +1,53 @@
+name: translation-workflow
+run-name: Regenerating pot file
+
+on:
+  workflow_run:
+    workflows: ["Release"]
+    types: [requested]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-pot-file:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout master branch
+        uses: actions/checkout@v6
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+
+      - name: Setup WP-CLI
+        uses: godaddy-wordpress/setup-wp-cli@1
+
+      # Most user-facing strings live in admin/, so unlike the starter template it is not excluded.
+      # vendor and node_modules are excluded by wp-cli by default.
+      - name: Generate new pot file
+        run: >
+          wp i18n make-pot . languages/default.pot --skip-audit
+          --exclude="documentation,test"
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor }}@users.noreply.github.com"
+          git add languages/default.pot
+          if git diff --cached --ignore-matching-lines='^"POT-Creation-Date:' --quiet; then
+            echo "No translation changes"
+          else
+            git commit -m 'Update .pot translation file'
+            git push origin master
+          fi

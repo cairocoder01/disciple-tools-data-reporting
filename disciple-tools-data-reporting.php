@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function dt_data_reporting_plugin() {
     global $dt_data_reporting_required_dt_theme_version;
-    $dt_data_reporting_required_dt_theme_version = '0.32.0';
+    $dt_data_reporting_required_dt_theme_version = '1.67.0';
     $wp_theme = wp_get_theme();
     $version = $wp_theme->version;
 
