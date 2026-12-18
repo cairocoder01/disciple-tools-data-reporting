@@ -5,7 +5,8 @@
  * Description: Disciple Tools - Data Reporting is intended to assist in exporting data to an external data reporting source, such as Google BigQuery.
  * of the Disciple Tools system.
  * Text Domain: disciple-tools-data-reporting
- * Version:  1.8.1
+ * Domain Path: /languages
+ * Version:  1.8.2
  * Author URI: https://github.com/cairocoder01
  * GitHub Plugin URI: https://github.com/cairocoder01/disciple-tools-data-reporting
  * Requires at least: 4.7.0
@@ -30,7 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return object|bool
  */
 function dt_data_reporting_plugin() {
-      $dt_data_reporting_required_dt_theme_version = '0.32.0';
+    global $dt_data_reporting_required_dt_theme_version;
+    $dt_data_reporting_required_dt_theme_version = '1.67.0';
     $wp_theme = wp_get_theme();
     $version = $wp_theme->version;
 
@@ -39,7 +41,7 @@ function dt_data_reporting_plugin() {
      */
     $is_theme_dt = class_exists( 'Disciple_Tools' );
     if ( $is_theme_dt && version_compare( $version, $dt_data_reporting_required_dt_theme_version, '<' ) ) {
-        add_action( 'admin_notices', 'dt_data_reporting_plugin_hook_admin_notice' );
+        add_action( 'admin_notices', 'dt_data_reporting_hook_admin_notice' );
         add_action( 'wp_ajax_dismissed_notice_handler', 'dt_hook_ajax_notice_handler' );
         return false;
     }
@@ -245,34 +247,36 @@ class DT_Data_Reporting {
 register_activation_hook( __FILE__, [ 'DT_Data_Reporting', 'activation' ] );
 register_deactivation_hook( __FILE__, [ 'DT_Data_Reporting', 'deactivation' ] );
 
-function dt_data_reporting_hook_admin_notice() {
-    global $dt_data_reporting_required_dt_theme_version;
-    $wp_theme = wp_get_theme();
-    $current_version = $wp_theme->version;
-    $message = __( "'Disciple Tools - Data Reporting' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version.", 'dt_data_reporting' );
-    if ( $wp_theme->get_template() === 'disciple-tools-theme' ){
-        $message .= sprintf( esc_html__( 'Current Disciple Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting' ), esc_html( $current_version ), esc_html( $dt_data_reporting_required_dt_theme_version ) );
-    }
-    // Check if it's been dismissed...
-    if ( ! get_option( 'dismissed-dt-data-reporting', false ) ) { ?>
-        <div class="notice notice-error notice-dt-data-reporting is-dismissible" data-notice="dt-data-reporting">
-            <p><?php echo esc_html( $message );?></p>
-        </div>
-        <script>
-            jQuery(function($) {
-                $( document ).on( 'click', '.notice-dt-data-reporting .notice-dismiss', function () {
-                    $.ajax( ajaxurl, {
-                        type: 'POST',
-                        data: {
-                            action: 'dismissed_notice_handler',
-                            type: 'dt-data-reporting',
-                            security: '<?php echo esc_html( wp_create_nonce( 'wp_rest_dismiss' ) ) ?>'
-                        }
-                    })
+if ( ! function_exists( 'dt_data_reporting_hook_admin_notice' ) ) {
+    function dt_data_reporting_hook_admin_notice() {
+        global $dt_data_reporting_required_dt_theme_version;
+        $wp_theme = wp_get_theme();
+        $current_version = $wp_theme->version;
+        $message = __( "'Disciple Tools - Data Reporting' plugin requires 'Disciple Tools' theme to work. Please activate 'Disciple Tools' theme or make sure it is latest version.", 'disciple-tools-data-reporting' );
+        if ( $wp_theme->get_template() === 'disciple-tools-theme' ){
+            $message .= ' ' . sprintf( esc_html__( 'Current Disciple Tools version: %1$s, required version: %2$s', 'disciple-tools-data-reporting' ), esc_html( $current_version ), esc_html( $dt_data_reporting_required_dt_theme_version ) );
+        }
+        // Check if it's been dismissed...
+        if ( ! get_option( 'dismissed-dt-data-reporting', false ) ) { ?>
+            <div class="notice notice-error notice-dt-data-reporting is-dismissible" data-notice="dt-data-reporting">
+                <p><?php echo esc_html( $message );?></p>
+            </div>
+            <script>
+                jQuery(function($) {
+                    $( document ).on( 'click', '.notice-dt-data-reporting .notice-dismiss', function () {
+                        $.ajax( ajaxurl, {
+                            type: 'POST',
+                            data: {
+                                action: 'dismissed_notice_handler',
+                                type: 'dt-data-reporting',
+                                security: '<?php echo esc_html( wp_create_nonce( 'wp_rest_dismiss' ) ) ?>'
+                            }
+                        })
+                    });
                 });
-            });
-        </script>
-    <?php }
+            </script>
+        <?php }
+    }
 }
 
 
@@ -299,7 +303,7 @@ if ( !function_exists( 'dt_hook_ajax_notice_handler' ) ){
  * @see https://github.com/DiscipleTools/disciple-tools-version-control/wiki/How-to-Update-the-Starter-Plugin
  */
 add_action( 'plugins_loaded', function (){
-    if ( ( is_admin() && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ) || wp_doing_cron() ){
+    if ( ( is_admin() || wp_doing_cron() ) && !( is_multisite() && class_exists( 'DT_Multisite' ) ) ){
         // Check for plugin updates
         if ( ! class_exists( 'Puc_v4_Factory' ) ) {
             if ( file_exists( get_template_directory() . '/dt-core/libraries/plugin-update-checker/plugin-update-checker.php' ) ){
