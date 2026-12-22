@@ -733,9 +733,12 @@ class DT_Data_Reporting_Tools
                 }
             }
 
-            // Site-link activity stores the link's secret site key in user_caps; export the link title instead
+            // Site-link activity stores the link's ID in user_caps, or its secret site key in older rows; export the link title instead
             $user_name = $a->user_caps;
-            if ( is_string( $user_name ) && strlen( $user_name ) === 32 && ctype_xdigit( $user_name ) ) {
+            if ( is_string( $user_name ) && preg_match( '/^site_link:(\d+)$/', $user_name, $matches ) ) {
+                $site_link_id = (int) $matches[1];
+                $user_name = get_post_type( $site_link_id ) === 'site_link_system' ? get_the_title( $site_link_id ) : '';
+            } else if ( is_string( $user_name ) && strlen( $user_name ) === 32 && ctype_xdigit( $user_name ) ) {
                 $site_link_id = class_exists( 'Site_Link_System' ) ? Site_Link_System::get_post_id_by_site_key( $user_name ) : false;
                 $user_name = $site_link_id ? get_the_title( $site_link_id ) : '';
             }
