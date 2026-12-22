@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-17T13:07:56+00:00\n"
-"Project-Id-Version: Disciple Tools - Data Reporting 1.8.2\n"
+"POT-Creation-Date: 2026-12-22T14:39:36+00:00\n"
+"Project-Id-Version: Disciple Tools - Data Reporting 1.8.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/disciple-tools-data-reporting\n"
 "X-Domain: disciple-tools-data-reporting\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -106,54 +106,54 @@ msgstr ""
 #. translators: %s: communication channel label, e.g. Phone
 #. translators: %s: location field label, e.g. Locations
 #: tools/data-tools.php:709
-#: tools/data-tools.php:804
-#: tools/data-tools.php:846
+#: tools/data-tools.php:807
+#: tools/data-tools.php:849
 #, php-format
 msgid "%s updated"
 msgstr ""
 
 #. translators: %s: communication channel label, e.g. Phone
-#: tools/data-tools.php:793
+#: tools/data-tools.php:796
 #, php-format
 msgid "%s details updated"
 msgstr ""
 
 #. translators: %s: communication channel label, e.g. Phone
-#: tools/data-tools.php:797
+#: tools/data-tools.php:800
 #, php-format
 msgid "%s removed"
 msgstr ""
 
 #. translators: %s: communication channel label, e.g. Phone
-#: tools/data-tools.php:801
+#: tools/data-tools.php:804
 #, php-format
 msgid "%s added"
 msgstr ""
 
 #. translators: 1: country code and state/province, e.g. US-New Jersey, 2: location field label, e.g. Locations
-#: tools/data-tools.php:850
+#: tools/data-tools.php:853
 #, php-format
 msgid "%1$s removed from %2$s"
 msgstr ""
 
 #. translators: 1: country code and state/province, e.g. US-New Jersey, 2: location field label, e.g. Locations
-#: tools/data-tools.php:853
+#: tools/data-tools.php:856
 #, php-format
 msgid "%1$s added to %2$s"
 msgstr ""
 
 #. translators: 1: connection field label, e.g. Coached by, 2: connected record ID
-#: tools/data-tools.php:861
+#: tools/data-tools.php:864
 #, php-format
 msgid "%1$s: added #%2$s"
 msgstr ""
 
 #. translators: 1: connection field label, e.g. Coached by, 2: connected record ID
-#: tools/data-tools.php:864
+#: tools/data-tools.php:867
 #, php-format
 msgid "%1$s: removed #%2$s"
 msgstr ""
 
-#: tools/data-tools.php:1320
+#: tools/data-tools.php:1323
 msgid "Error: the endpoint URL must start with https:// and point to a public host."
 msgstr ""
